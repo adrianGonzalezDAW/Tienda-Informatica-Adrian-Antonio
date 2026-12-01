@@ -142,8 +142,6 @@ public class CategoriaService {
             throw new CategoriaNoEncontradaException("No se ha encontrado la categoria indicada.");
         }
 
-        // TODO: Implementar que mire si la categoria tiene productos no se elimine
-
         categorias.remove(categoriaEncontrada);
     }
 }

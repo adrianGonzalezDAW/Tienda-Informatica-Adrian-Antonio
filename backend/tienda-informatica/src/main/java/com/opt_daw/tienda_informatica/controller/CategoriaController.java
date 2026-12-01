@@ -2,7 +2,9 @@ package com.opt_daw.tienda_informatica.controller;
 
 import com.opt_daw.tienda_informatica.dto.CategoriaCrearDto;
 import com.opt_daw.tienda_informatica.dto.CategoriaDto;
+import com.opt_daw.tienda_informatica.exception.CategoriaConProductosException;
 import com.opt_daw.tienda_informatica.service.CategoriaService;
+import com.opt_daw.tienda_informatica.service.ComponenteService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,9 +14,11 @@ import java.util.List;
 @RequestMapping("/api")
 public class CategoriaController {
     private final CategoriaService categoriaService;
+    private final ComponenteService componenteService;
 
-    public CategoriaController(CategoriaService categoriaService) {
+    public CategoriaController(CategoriaService categoriaService, ComponenteService componenteService) {
         this.categoriaService = categoriaService;
+        this.componenteService = componenteService;
     }
 
     @GetMapping("/categorias")
@@ -47,6 +51,11 @@ public class CategoriaController {
 
     @DeleteMapping("/admin/categorias/{id}")
     public ResponseEntity<Void> eliminarCategoria(@PathVariable Long id) {
+        // Revisamos que la categoria no tenga productos
+        if (componenteService.categoriaTieneProductos(id)) {
+            throw new CategoriaConProductosException("No se puede eliminar la categoria porque tiene productos asociados.");
+        }
+
         categoriaService.eliminarCategoria(id);
         return ResponseEntity.noContent().build();
     }
