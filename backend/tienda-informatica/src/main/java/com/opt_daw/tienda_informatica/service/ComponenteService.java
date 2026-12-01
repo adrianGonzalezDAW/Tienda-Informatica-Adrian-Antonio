@@ -1,4 +1,3 @@
-
 package com.opt_daw.tienda_informatica.service;
 
 import com.opt_daw.tienda_informatica.dto.*;
@@ -343,7 +342,7 @@ public class ComponenteService {
     private Categoria obtenerCategoria(Long id) {
         CategoriaDto dto = categoriaService.buscarCategoria(id);
 
-        return new Categoria(dto.getId(), dto.getNombre(), dto.getDescripcion());
+        return new Categoria(dto.getId(), dto.getNombre(), dto.getResumen());
     }
 
     private String normalizar(String texto) {

@@ -5,7 +5,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 public class ComponenteNoEncontradoException extends ResponseStatusException {
 
-    public ComponenteNoEncontradoException(String message) {
-        super(HttpStatus.NOT_FOUND, message);
+    public ComponenteNoEncontradoException(String mensaje) {
+        super(HttpStatus.NOT_FOUND, mensaje);
     }
 }

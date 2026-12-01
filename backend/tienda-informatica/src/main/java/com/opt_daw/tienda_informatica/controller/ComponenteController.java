@@ -1,4 +1,3 @@
-
 package com.opt_daw.tienda_informatica.controller;
 
 import com.opt_daw.tienda_informatica.dto.ComponenteCrearDto;

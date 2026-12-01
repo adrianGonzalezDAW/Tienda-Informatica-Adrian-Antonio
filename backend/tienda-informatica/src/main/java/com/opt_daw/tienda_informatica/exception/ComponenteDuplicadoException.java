@@ -5,7 +5,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 public class ComponenteDuplicadoException extends ResponseStatusException {
 
-    public ComponenteDuplicadoException(String message) {
-        super(HttpStatus.CONFLICT, message);
+    public ComponenteDuplicadoException(String mensaje) {
+        super(HttpStatus.CONFLICT, mensaje);
     }
 }
