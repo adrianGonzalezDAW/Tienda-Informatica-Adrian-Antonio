@@ -61,7 +61,7 @@ public class UsuarioActualService {
         usuario.setDireccionEnvio("");
         usuario.setFechaAlta(LocalDateTime.now());
 
-        if (token.isEmailVerified() && esAdministrador(email)) {
+        if (esAdministrador(email)) {
             usuario.setRol(Rol.ADMIN);
         } else {
             usuario.setRol(Rol.CLIENTE);
