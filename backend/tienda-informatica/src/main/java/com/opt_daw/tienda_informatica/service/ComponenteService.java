@@ -17,8 +17,18 @@ import java.util.List;
 @Service
 public class ComponenteService {
 
-    private final List<Componente> componentes = new ArrayList<>();
-    private Long id = 0L;
+    private final List<Componente> componentes = new ArrayList<>(List.of(
+            new Componente(1L, "GPU-001", "NVIDIA RTX 4060", "Tarjeta gráfica de 8 GB GDDR6.", new BigDecimal("299.99"), 15, "https://dlcdnwebimgs.asus.com/gain/63274cba-e969-4541-84c6-3f344b059266/w692", true, true, LocalDateTime.now(), new Categoria(1L, "Tarjetas gráficas", "GPUs dedicadas para gaming y renderizado."), "NVIDIA", 36),
+            new Componente(2L, "GPU-002", "AMD Radeon RX 7700 XT", "Tarjeta gráfica de 12 GB GDDR6.", new BigDecimal("429.99"), 8, "https://s13emagst.akamaized.net/products/60144/60143618/images/res_17effbb3615e76d1b6338699480a2904.jpg", true, false, LocalDateTime.now(), new Categoria(1L, "Tarjetas gráficas", "GPUs dedicadas para gaming y renderizado."), "AMD", 36),
+            new Componente(3L, "GPU-003", "NVIDIA RTX 4070 Super", "Tarjeta gráfica de 12 GB GDDR6X.", new BigDecimal("599.99"), 3, "https://thumb.pccomponentes.com/w-530-530/articles/1081/10810491/1558-msi-geforce-rtx-4070-super-ventus-2x-oc-12gb-gddr6x-dlss3.jpg", true, true, LocalDateTime.now(), new Categoria(1L, "Tarjetas gráficas", "GPUs dedicadas para gaming y renderizado."), "NVIDIA", 36),
+            new Componente(4L, "SSD-001", "Samsung 990 PRO 1TB", "Unidad SSD NVMe M.2 PCIe 4.0.", new BigDecimal("109.99"), 20, "https://www.jumbo-computer.com/cdn/shop/files/tw-990pro-nvme-m2-ssd-mz-v9p1t0bw-534292579_1600x.png?v=1739431940", true, true, LocalDateTime.now(), new Categoria(2L, "Almacenamiento SSD", "Unidades NVMe M.2 y SATA de 2,5 pulgadas."), "Samsung", 60),
+            new Componente(5L, "SSD-002", "Kingston NV2 1TB", "Unidad SSD NVMe M.2 de 1 TB.", new BigDecimal("59.99"), 30, "https://img.ep-cdn.com/i/500/500/xw/xwrjgqmetzubodcfphik/kingston-1tb-m-2-nvme-snv2s-1000g-ssd-nv2-series-ssd-hard-disk-cene.jpg", true, false, LocalDateTime.now(), new Categoria(2L, "Almacenamiento SSD", "Unidades NVMe M.2 y SATA de 2,5 pulgadas."), "Kingston", 36),
+            new Componente(6L, "SSD-003", "Crucial MX500 500GB", "Unidad SSD SATA de 2,5 pulgadas.", new BigDecimal("44.99"), 0, "https://i.ebayimg.com/images/g/xa0AAOSwDypeTwUa/s-l1200.jpg", true, false, LocalDateTime.now(), new Categoria(2L, "Almacenamiento SSD", "Unidades NVMe M.2 y SATA de 2,5 pulgadas."), "Crucial", 60),
+            new Componente(7L, "PER-001", "Logitech G502 HERO", "Ratón gaming con sensor óptico.", new BigDecimal("49.99"), 25, "https://static.gamesmen.com.au/media/catalog/product/cache/43c1b9e48526c06c9c8010675100b71d/l/o/logitech_g502_hero_high_performance_gaming_mouse_1_.jpg", true, true, LocalDateTime.now(), new Categoria(3L, "Periféricos", "Ratones, teclados y auriculares."), "Logitech", 36),
+            new Componente(8L, "PER-002", "Corsair K70 RGB", "Teclado mecánico con iluminación RGB.", new BigDecimal("129.99"), 10, "https://www.pbtech.co.nz/imgprod/K/E/KEYCOR9109414__1.jpg", true, false, LocalDateTime.now(), new Categoria(3L, "Periféricos", "Ratones, teclados y auriculares."), "Corsair", 36),
+            new Componente(9L, "PER-003", "HyperX Cloud II", "Auriculares gaming con micrófono.", new BigDecimal("79.99"), 2, "https://phucanhcdn.com/media/product/45742_hea_hp_4p5m0aa_a.jpg", true, false, LocalDateTime.now(), new Categoria(3L, "Periféricos", "Ratones, teclados y auriculares."), "HyperX", 36)));
+
+    private Long id = 9L;
 
     private final CategoriaService categoriaService;
 
@@ -28,7 +38,7 @@ public class ComponenteService {
 
     // LISTADOS
 
-    public List<ComponenteResumenDto> listarActivos() {
+    public synchronized List<ComponenteResumenDto> listarActivos() {
         List<ComponenteResumenDto> lista = new ArrayList<>();
 
         for (Componente c : componentes) {
@@ -40,7 +50,7 @@ public class ComponenteService {
         return lista;
     }
 
-    public List<ComponenteDetalleDto> listarTodos() {
+    public synchronized List<ComponenteDetalleDto> listarTodos() {
         List<ComponenteDetalleDto> lista = new ArrayList<>();
 
         for (Componente c : componentes) {
@@ -50,7 +60,7 @@ public class ComponenteService {
         return lista;
     }
 
-    public ComponenteDetalleDto buscarPorId(Long id) {
+    public synchronized ComponenteDetalleDto buscarPorId(Long id) {
         for (Componente c : componentes) {
             if (c.getId().equals(id) && c.getActivo()) {
                 return convertirDetalle(c);
@@ -60,8 +70,8 @@ public class ComponenteService {
         throw new ComponenteNoEncontradoException("Componente no encontrado.");
     }
 
-    // Para el carrito
-    public ComponenteDetalleDto buscarPorIdIncluidoRetirado(Long id) {
+
+    public synchronized ComponenteDetalleDto buscarPorIdIncluidoRetirado(Long id) {
         for (Componente c : componentes) {
             if (c.getId().equals(id)) {
                 return convertirDetalle(c);
@@ -71,7 +81,7 @@ public class ComponenteService {
         throw new ComponenteNoEncontradoException("Componente no encontrado.");
     }
 
-    public List<ComponenteResumenDto> listarDestacados() {
+    public synchronized List<ComponenteResumenDto> listarDestacados() {
         List<ComponenteResumenDto> lista = new ArrayList<>();
 
         for (Componente c : componentes) {
@@ -83,7 +93,7 @@ public class ComponenteService {
         return lista;
     }
 
-    public ComponenteDetalleDto buscarPorSku(String sku) {
+    public synchronized ComponenteDetalleDto buscarPorSku(String sku) {
         for (Componente c : componentes) {
             if (c.getSku().equalsIgnoreCase(sku) && c.getActivo()) {
                 return convertirDetalle(c);
@@ -93,7 +103,7 @@ public class ComponenteService {
         throw new ComponenteNoEncontradoException("Componente no encontrado.");
     }
 
-    public List<ComponenteResumenDto> listarPorCategoria(Long categoriaId) {
+    public synchronized List<ComponenteResumenDto> listarPorCategoria(Long categoriaId) {
         List<ComponenteResumenDto> lista = new ArrayList<>();
 
         for (Componente c : componentes) {
@@ -105,7 +115,7 @@ public class ComponenteService {
         return lista;
     }
 
-    public List<ComponenteResumenDto> listarStockBajo(int umbral) {
+    public synchronized List<ComponenteResumenDto> listarStockBajo(int umbral) {
         List<ComponenteResumenDto> lista = new ArrayList<>();
 
         for (Componente c : componentes) {
@@ -119,7 +129,7 @@ public class ComponenteService {
 
     // FILTROS Y ORDENACIÓN
 
-    public List<ComponenteResumenDto> filtrar(ComponenteFiltroDto filtro) {
+    public synchronized List<ComponenteResumenDto> filtrar(ComponenteFiltroDto filtro) {
         List<Componente> filtrados = new ArrayList<>();
 
         for (Componente c : componentes) {
@@ -217,7 +227,7 @@ public class ComponenteService {
 
     // CREAR Y MODIFICAR
 
-    public ComponenteDetalleDto crear(ComponenteCrearDto dto) {
+    public synchronized ComponenteDetalleDto crear(ComponenteCrearDto dto) {
         validarDatos(dto);
 
         String sku = dto.getSku().trim().toUpperCase();
@@ -250,7 +260,7 @@ public class ComponenteService {
         return convertirDetalle(c);
     }
 
-    public ComponenteDetalleDto modificar(Long id, ComponenteCrearDto dto) {
+    public synchronized ComponenteDetalleDto modificar(Long id, ComponenteCrearDto dto) {
         validarDatos(dto);
 
         Componente componente = null;
@@ -289,7 +299,7 @@ public class ComponenteService {
 
     // RETIRAR, REACTIVAR Y STOCK
 
-    public void retirar(Long id) {
+    public synchronized void retirar(Long id) {
         for (Componente c : componentes) {
             if (c.getId().equals(id) && c.getActivo()) {
                 c.setActivo(false);
@@ -300,7 +310,7 @@ public class ComponenteService {
         throw new ComponenteNoEncontradoException("Componente no encontrado.");
     }
 
-    public ComponenteDetalleDto reactivar(Long id) {
+    public synchronized ComponenteDetalleDto reactivar(Long id) {
         for (Componente c : componentes) {
             if (c.getId().equals(id)) {
                 c.setActivo(true);
@@ -311,15 +321,20 @@ public class ComponenteService {
         throw new ComponenteNoEncontradoException("Componente no encontrado.");
     }
 
-    public ComponenteDetalleDto actualizarStock(Long id, StockDto dto) {
+    public synchronized ComponenteDetalleDto actualizarStock(Long id, StockDto dto) {
+        if (dto == null || dto.getCantidad() == null) {
+            throw new DatosInvalidosException("Debes indicar la cantidad.");
+        }
+
         for (Componente c : componentes) {
             if (c.getId().equals(id)) {
-                if (dto.getCantidad() == null ||
-                        c.getStock() + dto.getCantidad() < 0) {
-                    throw new DatosInvalidosException("El stock no puede ser negativo.");
+                long nuevoStock = (long) c.getStock() + dto.getCantidad();
+
+                if (nuevoStock < 0 || nuevoStock > Integer.MAX_VALUE) {
+                    throw new DatosInvalidosException("La cantidad de stock no es válida.");
                 }
 
-                c.setStock(c.getStock() + dto.getCantidad());
+                c.setStock((int) nuevoStock);
                 return convertirDetalle(c);
             }
         }
@@ -327,7 +342,7 @@ public class ComponenteService {
         throw new ComponenteNoEncontradoException("Componente no encontrado.");
     }
 
-    public boolean existePorCategoriaId(Long categoriaId) {
+    public synchronized boolean existePorCategoriaId(Long categoriaId) {
         for (Componente c : componentes) {
             if (c.getCategoria().getId().equals(categoriaId)) {
                 return true;
@@ -336,9 +351,8 @@ public class ComponenteService {
 
         return false;
     }
-
     // Metodo para devolver si una categoria tiene producto, para eliminar categorias
-    public boolean categoriaTieneProductos(Long categoriaId) {
+    public synchronized boolean categoriaTieneProductos(Long categoriaId) {
         for (Componente componente : componentes) {
             if (categoriaId.equals(componente.getCategoria().getId())) {
                 return true;
@@ -346,7 +360,6 @@ public class ComponenteService {
         }
         return false;
     }
-
     // MÉTODOS AUXILIARES
 
     private void validarDatos(ComponenteCrearDto dto) {
