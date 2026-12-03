@@ -5,13 +5,13 @@ import com.opt_daw.tienda_informatica.dto.UsuarioActualizarDto;
 import com.opt_daw.tienda_informatica.dto.UsuarioDto;
 import com.opt_daw.tienda_informatica.enums.Rol;
 import com.opt_daw.tienda_informatica.exception.DatosUsuarioInvalidosException;
+import com.opt_daw.tienda_informatica.exception.NoAutenticadoException;
 import com.opt_daw.tienda_informatica.exception.UsuarioNoEncontradoException;
 import com.opt_daw.tienda_informatica.model.Usuario;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
+
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -106,7 +106,6 @@ public class UsuarioActualService {
     // Listar todos los usuarios
     public synchronized List<UsuarioDto> listarUsuarios() {
 
-        comprobarAdministrador();
 
         List<UsuarioDto> lista = new ArrayList<>();
 
@@ -119,8 +118,6 @@ public class UsuarioActualService {
 
     // Cambiar el rol de un usuario
     public synchronized UsuarioDto cambiarRol(Long id, Rol rol) {
-
-        comprobarAdministrador();
 
         if (rol == null) {
             throw new DatosUsuarioInvalidosException(
@@ -160,24 +157,11 @@ public class UsuarioActualService {
         Object token = request.getAttribute("firebaseToken");
 
         if (!(token instanceof FirebaseToken)) {
-            throw new ResponseStatusException(
-                    HttpStatus.UNAUTHORIZED,
+            throw new NoAutenticadoException(
                     "El usuario no está autenticado.");
         }
 
         return (FirebaseToken) token;
-    }
-
-    // Comprobar si el usuario actual es administrador
-    private void comprobarAdministrador() {
-
-        UsuarioDto usuario = obtenerUsuarioActual();
-
-        if (usuario.getRol() != Rol.ADMIN) {
-            throw new ResponseStatusException(
-                    HttpStatus.FORBIDDEN,
-                    "No tienes permisos de administrador.");
-        }
     }
 
     // Convertir Usuario a UsuarioDto

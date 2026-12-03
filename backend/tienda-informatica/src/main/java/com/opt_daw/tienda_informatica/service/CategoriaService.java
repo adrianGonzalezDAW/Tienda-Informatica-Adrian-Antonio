@@ -20,7 +20,7 @@ public class CategoriaService {
             new Categoria(3L, "Periféricos", "Ratones, teclados y auriculares.")));
 
     // Id para las categorias
-    private Long id = 0L;
+    private Long id = 3L;
 
     public List<CategoriaDto> listarCategorias() {
         // Lista que vamos a devolver

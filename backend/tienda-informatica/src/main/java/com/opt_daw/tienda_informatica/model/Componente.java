@@ -15,7 +15,7 @@ public class Componente {
     private Boolean activo;
     private Boolean destacado;
     private LocalDateTime fechaAlta;
-    private Categoria categoria;
+    private Long categoriaId;
     // Atributos caracteristicos de la tienda
     private String marca;
     private Integer garantiaMeses;
@@ -23,7 +23,7 @@ public class Componente {
     public Componente() {
     }
 
-    public Componente(Long id, String sku, String nombre, String descripcion, BigDecimal precio, Integer stock, String imagenUrl, Boolean activo, Boolean destacado, LocalDateTime fechaAlta, Categoria categoria, String marca, Integer garantiaMeses) {
+    public Componente(Long id, String sku, String nombre, String descripcion, BigDecimal precio, Integer stock, String imagenUrl, Boolean activo, Boolean destacado, LocalDateTime fechaAlta, Long categoriaId, String marca, Integer garantiaMeses) {
         this.id = id;
         this.sku = sku;
         this.nombre = nombre;
@@ -34,7 +34,7 @@ public class Componente {
         this.activo = activo;
         this.destacado = destacado;
         this.fechaAlta = fechaAlta;
-        this.categoria = categoria;
+        this.categoriaId = categoriaId;
         this.marca = marca;
         this.garantiaMeses = garantiaMeses;
     }
@@ -119,12 +119,12 @@ public class Componente {
         this.fechaAlta = fechaAlta;
     }
 
-    public Categoria getCategoria() {
-        return categoria;
+    public Long getCategoriaId() {
+        return categoriaId;
     }
 
-    public void setCategoria(Categoria categoria) {
-        this.categoria = categoria;
+    public void setCategoriaId(Long categoriaId) {
+        this.categoriaId = categoriaId;
     }
 
     public String getMarca() {

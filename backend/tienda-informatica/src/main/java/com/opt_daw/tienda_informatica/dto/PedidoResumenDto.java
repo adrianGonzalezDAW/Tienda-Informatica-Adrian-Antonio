@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 public class PedidoResumenDto {
 
     private Long id;
+    private String codigo;
     private String email;
     private EstadoPedido estado;
     private BigDecimal total;
@@ -64,5 +65,13 @@ public class PedidoResumenDto {
 
     public void setFechaCreacion(LocalDateTime fechaCreacion) {
         this.fechaCreacion = fechaCreacion;
+    }
+
+    public String getCodigo() {
+        return codigo;
+    }
+
+    public void setCodigo(String codigo) {
+        this.codigo = codigo;
     }
 }

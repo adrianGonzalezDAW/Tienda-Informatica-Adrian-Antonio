@@ -36,6 +36,21 @@ public class ComponenteController {
     public ResponseEntity<List<ComponenteResumenDto>> listarDestacados() {
         return ResponseEntity.ok(componenteService.listarDestacados());
     }
+    @GetMapping("/productos/sku/{sku}")
+    public ResponseEntity<ComponenteDetalleDto> buscarPorSku(@PathVariable String sku) {
+        return ResponseEntity.ok(componenteService.buscarPorSku(sku));
+    }
+
+    @GetMapping("/categorias/{id}/productos")
+    public ResponseEntity<List<ComponenteResumenDto>> listarPorCategoria(@PathVariable Long id) {
+        return ResponseEntity.ok(componenteService.listarPorCategoria(id));
+    }
+
+    @GetMapping("/admin/productos/stock-bajo")
+    public ResponseEntity<List<ComponenteResumenDto>> listarStockBajo(
+            @RequestParam(defaultValue = "5") int umbral) {
+        return ResponseEntity.ok(componenteService.listarStockBajo(umbral));
+    }
 
     @GetMapping("/admin/productos")
     public ResponseEntity<List<ComponenteDetalleDto>> listarProductosAdmin() {

@@ -2,15 +2,10 @@ package com.opt_daw.tienda_informatica.service;
 
 import com.opt_daw.tienda_informatica.dto.*;
 import com.opt_daw.tienda_informatica.enums.EstadoPedido;
-import com.opt_daw.tienda_informatica.enums.Rol;
 import com.opt_daw.tienda_informatica.exception.*;
 import com.opt_daw.tienda_informatica.model.LineaPedido;
 import com.opt_daw.tienda_informatica.model.Pedido;
-
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -130,6 +125,8 @@ public class PedidoService {
                         direccion.trim(),
                         LocalDateTime.now()
                 );
+                pedido.setCodigo(String.format("PED-%d-%04d",
+                        LocalDate.now().getYear(), pedido.getId()));
 
                 // Descontamos el stock
                 for (LineaPedido linea : lineas) {
@@ -203,8 +200,6 @@ public class PedidoService {
             EstadoPedido estado, LocalDate desde,
             LocalDate hasta, String email) {
 
-        comprobarAdministrador();
-
         if (desde != null && hasta != null && desde.isAfter(hasta)) {
             throw new DatosInvalidosException(
                     "La fecha desde no puede ser posterior a la fecha hasta.");
@@ -247,8 +242,6 @@ public class PedidoService {
 
     public synchronized PedidoDetalleDto buscarPedidoAdmin(Long id) {
 
-        comprobarAdministrador();
-
         Pedido pedido = obtenerPedido(id);
 
         return convertirDetalle(pedido);
@@ -259,7 +252,6 @@ public class PedidoService {
     public synchronized PedidoDetalleDto cambiarEstado(
             Long id, PedidoEstadoDto dto) {
 
-        comprobarAdministrador();
 
         if (dto == null || dto.getEstado() == null) {
             throw new DatosInvalidosException(
@@ -360,31 +352,18 @@ public class PedidoService {
         }
     }
 
-    // Comprobar permisos de administrador
-
-    private void comprobarAdministrador() {
-
-        UsuarioDto usuario = usuarioActualService.obtenerUsuarioActual();
-
-        if (usuario.getRol() != Rol.ADMIN) {
-
-            throw new ResponseStatusException(
-                    HttpStatus.FORBIDDEN,
-                    "No tienes permisos de administrador.");
-        }
-    }
-
     // CONVERSIONES A DTO
 
     private PedidoResumenDto convertirResumen(Pedido pedido) {
-
-        return new PedidoResumenDto(
+        PedidoResumenDto dto = new PedidoResumenDto(
                 pedido.getId(),
                 pedido.getEmail(),
                 pedido.getEstado(),
                 pedido.getTotal(),
                 pedido.getFechaCreacion()
         );
+        dto.setCodigo(pedido.getCodigo());
+        return dto;
     }
 
     private PedidoDetalleDto convertirDetalle(Pedido pedido) {
@@ -402,7 +381,7 @@ public class PedidoService {
             ));
         }
 
-        return new PedidoDetalleDto(
+        PedidoDetalleDto dto = new PedidoDetalleDto(
                 pedido.getId(),
                 pedido.getUsuarioId(),
                 pedido.getEmail(),
@@ -414,5 +393,7 @@ public class PedidoService {
                 pedido.getDireccionEnvio(),
                 pedido.getFechaCreacion()
         );
+        dto.setCodigo(pedido.getCodigo());
+        return dto;
     }
 }
