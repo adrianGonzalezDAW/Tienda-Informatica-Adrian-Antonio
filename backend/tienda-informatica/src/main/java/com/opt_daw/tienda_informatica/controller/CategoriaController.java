@@ -5,6 +5,7 @@ import com.opt_daw.tienda_informatica.dto.CategoriaDto;
 import com.opt_daw.tienda_informatica.exception.CategoriaConProductosException;
 import com.opt_daw.tienda_informatica.service.CategoriaService;
 import com.opt_daw.tienda_informatica.service.ComponenteService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -38,7 +39,7 @@ public class CategoriaController {
 
     @PostMapping("/admin/categorias")
     public ResponseEntity<CategoriaDto> crearCategoria(@RequestBody CategoriaCrearDto categoriaCrearDto) {
-        return ResponseEntity.ok(categoriaService.crearCategoria(categoriaCrearDto));
+        return ResponseEntity.status(HttpStatus.CREATED).body(categoriaService.crearCategoria(categoriaCrearDto));
     }
 
     @PutMapping("/admin/categorias/{id}")
