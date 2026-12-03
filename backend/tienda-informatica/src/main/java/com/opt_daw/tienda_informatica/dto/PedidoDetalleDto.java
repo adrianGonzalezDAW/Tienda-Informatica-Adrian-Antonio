@@ -10,6 +10,7 @@ public class PedidoDetalleDto {
 
     private Long id;
     private Long usuarioId;
+    private String codigo;
     private String email;
     private List<LineaPedidoDto> lineas;
     private EstadoPedido estado;
@@ -118,5 +119,13 @@ public class PedidoDetalleDto {
 
     public void setFechaCreacion(LocalDateTime fechaCreacion) {
         this.fechaCreacion = fechaCreacion;
+    }
+
+    public String getCodigo() {
+        return codigo;
+    }
+
+    public void setCodigo(String codigo) {
+        this.codigo = codigo;
     }
 }

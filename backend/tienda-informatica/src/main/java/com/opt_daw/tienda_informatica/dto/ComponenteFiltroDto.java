@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 
 public class ComponenteFiltroDto {
 
-    private String buscar;
+    private String q;
     private Long categoriaId;
     private BigDecimal precioMin;
     private BigDecimal precioMax;
@@ -16,12 +16,12 @@ public class ComponenteFiltroDto {
     public ComponenteFiltroDto() {
     }
 
-    public String getBuscar() {
-        return buscar;
+    public String getQ() {
+        return q;
     }
 
-    public void setBuscar(String buscar) {
-        this.buscar = buscar;
+    public void setQ(String buscar) {
+        this.q = q;
     }
 
     public Long getCategoriaId() {

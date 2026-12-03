@@ -10,6 +10,7 @@ import java.util.List;
 public class Pedido {
 
     private Long id;
+    private String codigo;
     private Long usuarioId;
     private String email;
     private List<LineaPedido> lineas = new ArrayList<>();
@@ -19,6 +20,7 @@ public class Pedido {
     private BigDecimal total;
     private String direccionEnvio;
     private LocalDateTime fechaCreacion;
+
 
     public Pedido() {
     }
@@ -120,4 +122,8 @@ public class Pedido {
     public void setFechaCreacion(LocalDateTime fechaCreacion) {
         this.fechaCreacion = fechaCreacion;
     }
+
+    public String getCodigo() { return codigo; }
+
+    public void setCodigo(String codigo) { this.codigo = codigo; }
 }
