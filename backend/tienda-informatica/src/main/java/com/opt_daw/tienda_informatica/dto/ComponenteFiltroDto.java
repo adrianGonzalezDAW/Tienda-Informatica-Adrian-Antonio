@@ -20,7 +20,7 @@ public class ComponenteFiltroDto {
         return q;
     }
 
-    public void setQ(String buscar) {
+    public void setQ(String q) {
         this.q = q;
     }
 

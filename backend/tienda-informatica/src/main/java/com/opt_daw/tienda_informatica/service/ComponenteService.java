@@ -177,7 +177,8 @@ public class ComponenteService {
                         || c.getPrecio().compareTo(filtro.getPrecioMin()) >= 0)
                 .filter(c -> filtro.getPrecioMax() == null
                         || c.getPrecio().compareTo(filtro.getPrecioMax()) <= 0)
-                .filter(c -> !Boolean.TRUE.equals(filtro.getSoloDisponibles()) || c.getStock() > 0)
+                .filter(c -> filtro.getSoloDisponibles() == null
+                        || filtro.getSoloDisponibles() == (c.getStock() > 0))
                 .filter(c -> filtro.getMarca() == null || filtro.getMarca().equalsIgnoreCase(c.getMarca()))
                 .filter(c -> texto == null || normalizar(textoBusqueda(c)).contains(texto))
                 .sorted(comparador)
