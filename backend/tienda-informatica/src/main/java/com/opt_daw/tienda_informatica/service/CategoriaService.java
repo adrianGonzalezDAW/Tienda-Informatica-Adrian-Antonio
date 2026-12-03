@@ -13,8 +13,13 @@ import java.util.List;
 
 @Service
 public class CategoriaService {
-    // Lista de categorias en memoria
-    private List<Categoria> categorias = new ArrayList<>();
+    // Lista de categorias en memoria con los datos de prueba cargados
+    private List<Categoria> categorias = new ArrayList<>(List.of(
+            new Categoria(1L, "Tarjetas gráficas", "GPUs dedicadas para gaming y renderizado."),
+            new Categoria(2L, "Almacenamiento SSD", "Unidades NVMe M.2 y SATA de 2,5 pulgadas."),
+            new Categoria(3L, "Periféricos", "Ratones, teclados y auriculares.")));
+
+    // Id para las categorias
     private Long id = 0L;
 
     public List<CategoriaDto> listarCategorias() {

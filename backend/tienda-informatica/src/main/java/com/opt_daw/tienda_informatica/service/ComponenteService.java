@@ -70,6 +70,7 @@ public class ComponenteService {
         throw new ComponenteNoEncontradoException("Componente no encontrado.");
     }
 
+
     public synchronized ComponenteDetalleDto buscarPorIdIncluidoRetirado(Long id) {
         for (Componente c : componentes) {
             if (c.getId().equals(id)) {
@@ -352,6 +353,16 @@ public class ComponenteService {
     }
     // Metodo para devolver si una categoria tiene producto, para eliminar categorias
     public synchronized boolean categoriaTieneProductos(Long categoriaId) {
+        for (Componente componente : componentes) {
+            if (categoriaId.equals(componente.getCategoria().getId())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // Metodo para devolver si una categoria tiene producto, para eliminar categorias
+    public boolean categoriaTieneProductos(Long categoriaId) {
         for (Componente componente : componentes) {
             if (categoriaId.equals(componente.getCategoria().getId())) {
                 return true;
