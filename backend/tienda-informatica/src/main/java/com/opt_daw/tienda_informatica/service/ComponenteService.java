@@ -350,6 +350,15 @@ public class ComponenteService {
 
         return false;
     }
+    // Metodo para devolver si una categoria tiene producto, para eliminar categorias
+    public synchronized boolean categoriaTieneProductos(Long categoriaId) {
+        for (Componente componente : componentes) {
+            if (categoriaId.equals(componente.getCategoria().getId())) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     // MÉTODOS AUXILIARES
 
